@@ -1,0 +1,212 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--roast);
+      color: var(--cream);
+    }
+    #s1-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #s1-lamp {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(1100px 820px at 22% 18%, var(--roast-light), transparent 70%);
+    }
+    #s1-clock {
+      position: absolute;
+      left: 132px;
+      top: 96px;
+      font-size: 300px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+    .s1-line {
+      position: absolute;
+      left: 140px;
+      font-size: 64px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    #s1-l1 { top: 520px; }
+    #s1-l2 { top: 620px; color: var(--cream-muted); }
+    #s1-tablet {
+      position: absolute;
+      left: 1300px;
+      top: 240px;
+      width: 540px;
+      height: 700px;
+    }
+    .s1-bezel {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 540px;
+      height: 360px;
+      background: oklch(0.16 0.01 255);
+      border-radius: 34px;
+      padding: 22px;
+      box-shadow: 0 30px 60px oklch(0.1 0.02 40 / 0.5);
+    }
+    .s1-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .s1-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 0 0;
+    }
+    .s1-arm {
+      position: absolute;
+      left: 250px;
+      top: 360px;
+      width: 40px;
+      height: 300px;
+      background: linear-gradient(90deg, oklch(0.62 0.01 250), oklch(0.78 0.01 250) 45%, oklch(0.55 0.01 250));
+    }
+    .s1-foot {
+      position: absolute;
+      left: 130px;
+      top: 660px;
+      width: 280px;
+      height: 26px;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, oklch(0.78 0.01 250), oklch(0.55 0.01 250));
+    }
+    #s1-floor {
+      position: absolute;
+      left: 0;
+      top: 926px;
+      width: 1920px;
+      height: 3px;
+      background: oklch(0.36 0.04 45);
+    }
+    #s1-dim {
+      position: absolute;
+      left: 140px;
+      top: 960px;
+      width: 1430px;
+      height: 70px;
+    }
+    #s1-dim .bar {
+      position: absolute;
+      left: 0;
+      top: 22px;
+      width: 100%;
+      height: 3px;
+      background: var(--cream-muted);
+    }
+    #s1-dim .tick {
+      position: absolute;
+      top: 6px;
+      width: 3px;
+      height: 36px;
+      background: var(--cream-muted);
+    }
+    #s1-dim .label {
+      position: absolute;
+      left: 50%;
+      top: -8px;
+      padding: 0 20px;
+      font-size: 44px;
+      font-weight: 700;
+      background: var(--roast);
+      color: var(--cream);
+      line-height: 1.2;
+    }
+    #s1-q {
+      position: absolute;
+      left: 140px;
+      top: 380px;
+      font-size: 150px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    #s1-q-u {
+      background-image: linear-gradient(var(--cream), var(--cream));
+      background-repeat: no-repeat;
+      background-position: 0 96%;
+      background-size: 0% 10px;
+    }
+    #s1-flood {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+    }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <div id="s1-stage" class="clip" data-start="0" data-duration="11">
+    <div id="s1-lamp"></div>
+    <div id="s1-floor"></div>
+    <div id="s1-clock">06:00</div>
+    <div id="s1-l1" class="s1-line">朝 6 時。焙煎機の横で、立ったまま。</div>
+    <div id="s1-l2" class="s1-line">画面までは、2 m。</div>
+    <div id="s1-tablet">
+      <div class="s1-arm"></div>
+      <div class="s1-foot"></div>
+      <div class="s1-bezel"><div class="s1-screen"><img src="assets/shots/B-desktop-blur.png" alt="" /></div></div>
+    </div>
+    <div id="s1-dim">
+      <div class="bar"></div>
+      <div class="tick" style="left: 0"></div>
+      <div class="tick" style="right: 0"></div>
+      <div class="label">2 m</div>
+    </div>
+    <div id="s1-flood"></div>
+    <div id="s1-q" data-hold><span id="s1-q-in">今日、あと<span id="s1-q-u">何 kg</span> 焼く？</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      // 初期状態
+      gsap.set("#s1-l1, #s1-l2, #s1-q-in, #s1-flood", { opacity: 0 });
+      gsap.set("#s1-dim .bar", { scaleX: 0, transformOrigin: "100% 50%" });
+      gsap.set("#s1-dim .tick, #s1-dim .label", { opacity: 0 });
+      gsap.set("#s1-dim .label", { xPercent: -50 });
+      gsap.set("#s1-clock", { opacity: 1 });
+
+      // 1a: 1 行目（行全体のぼかし → くっきり）
+      tl.fromTo("#s1-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 0.4);
+      // タブレットはわずかに奥から（カメラが近づく気配）
+      tl.fromTo("#s1-tablet > *", { scale: 0.94, transformOrigin: "50% 100%" }, { scale: 1, duration: 3.2, ease: "power2.inOut" }, 0);
+
+      // 1b: 寸法線が引かれて 2 m
+      tl.to("#s1-dim .bar", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 3.2);
+      tl.to("#s1-dim .tick", { opacity: 1, duration: 0.12 }, 3.25);
+      tl.fromTo("#s1-dim .label", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 3.55);
+      tl.fromTo("#s1-l2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 3.4);
+
+      // 1c: 退場（到着より短く、加速）
+      tl.to("#s1-l1, #s1-l2", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in", stagger: 0.06 }, 5.5);
+      tl.to("#s1-clock", { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power3.in" }, 5.55);
+      tl.to("#s1-dim", { opacity: 0, duration: 0.2, ease: "power3.in" }, 5.5);
+      tl.to("#s1-tablet", { x: 900, duration: 0.45, ease: "power3.in" }, 5.5);
+      // 問い: 語ごとにぼかしから
+      tl.fromTo("#s1-q-in", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 6.0);
+
+      // 問いの核「何 kg」に下線（静止 4 秒を避ける、次の答えの焦点を予告）
+      tl.to("#s1-q-u", { backgroundSize: "100% 10px", duration: 0.5, ease: "power2.out" }, 8.0);
+      tl.to("#s1-q-u", { backgroundSize: "0% 10px", duration: 0.2, ease: "power3.in" }, 10.3);
+
+      // 1→2: 色の洪水。問いだけ残り、小さな見出しへ
+      tl.to("#s1-flood", { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 10.45);
+      tl.to("#s1-q", { color: "oklch(0.46 0.018 255)", duration: 0.45, ease: "power2.inOut" }, 10.45);
+      tl.to("#s1-q", { scale: 40 / 150, x: 0, y: 90 - 380, transformOrigin: "0% 0%", duration: 0.5, ease: "power3.inOut" }, 10.45);
+
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

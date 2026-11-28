@@ -1,0 +1,103 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--paper); color: var(--ink); }
+    #s8-stage { position: absolute; inset: 0; }
+    #s8-head { position: absolute; left: 140px; top: 200px; font-size: 96px; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+    #s8-head .w { display: inline-block; }
+    .s8-chk { position: absolute; left: 140px; width: 1640px; height: 150px; border-bottom: 2px solid var(--rule); }
+    #s8-c1 { top: 420px; border-top: 6px solid var(--ink); }
+    #s8-c2 { top: 570px; }
+    .s8-chk .box { position: absolute; left: 0; top: 41px; width: 68px; height: 68px; border: 5px solid var(--ink); }
+    .s8-chk svg { position: absolute; left: 6px; top: 36px; width: 70px; height: 60px; overflow: visible; }
+    .s8-chk .k { position: absolute; left: 116px; top: 40px; font-size: 52px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+    .s8-chk .k small { font-size: 36px; font-weight: 500; color: var(--muted); margin-left: 18px; }
+    .s8-chk .v { position: absolute; right: 0; top: 34px; font-size: 64px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+    .s8-chk .v small { font-size: 40px; margin-left: 10px; }
+    #s8-B { position: absolute; left: 0; top: 0; width: 1440px; }
+    #s8-B img { display: block; width: 1440px; box-shadow: var(--shadow); }
+    .s8-mk { position: absolute; border: 4px solid var(--danger); }
+    .s8-side { position: absolute; left: 1300px; top: 250px; width: 560px; line-height: 1.35; }
+    .s8-side .l { display: block; font-size: 64px; font-weight: 700; white-space: nowrap; }
+    .s8-side .l .n { color: var(--danger); }
+    .s8-side .src { display: block; margin-top: 28px; font-size: 32px; font-weight: 500; color: var(--muted); }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1920" data-height="1080">
+    <div id="s8-stage" class="clip" data-start="0" data-duration="10">
+      <div id="s8-checks">
+        <div id="s8-head"><span class="w">機械の検査は、</span><span class="w">全部通過。</span></div>
+        <div class="s8-chk" id="s8-c1">
+          <div class="box"></div>
+          <svg viewBox="0 0 70 60"><path d="M6 30 L26 50 L66 6" fill="none" stroke="oklch(0.24 0.02 255)" stroke-width="9" stroke-linecap="square" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" /></svg>
+          <div class="k">静的検査<small>design-lint</small></div>
+          <div class="v">0<small>件</small></div>
+        </div>
+        <div class="s8-chk" id="s8-c2">
+          <div class="box"></div>
+          <svg viewBox="0 0 70 60"><path d="M6 30 L26 50 L66 6" fill="none" stroke="oklch(0.24 0.02 255)" stroke-width="9" stroke-linecap="square" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" /></svg>
+          <div class="k">描画監査<small>コントラスト・文字サイズ・タップ領域…</small></div>
+          <div class="v">0<small>件</small></div>
+        </div>
+      </div>
+
+      <div id="s8-shotwrap">
+        <div id="s8-B"><img src="assets/shots/B-desktop-light.png" alt="B が作った画面" /></div>
+        <div class="s8-mk" style="left: 273px; top: 400px; width: 174px; height: 46px"></div>
+        <div class="s8-mk" style="left: 273px; top: 450px; width: 174px; height: 46px"></div>
+        <div class="s8-mk" style="left: 273px; top: 500px; width: 174px; height: 46px"></div>
+        <div class="s8-mk" style="left: 273px; top: 552px; width: 174px; height: 46px"></div>
+        <div class="s8-mk" style="left: 273px; top: 654px; width: 174px; height: 46px"></div>
+        <div class="s8-mk" style="left: 273px; top: 704px; width: 174px; height: 46px"></div>
+        <div class="s8-mk" style="left: 273px; top: 755px; width: 174px; height: 46px"></div>
+        <div class="s8-mk" style="left: 273px; top: 805px; width: 174px; height: 46px"></div>
+      </div>
+      <div class="s8-side" id="s8-side1">
+        <span class="l">それでも、</span>
+        <span class="l">豆名 9 件中</span>
+        <span class="l"><span class="n">8 件</span>が</span>
+        <span class="l">折り返していた。</span>
+        <span class="src">別コンテキストの第三者レビュー<br />（/ui-review）の指摘</span>
+      </div>
+      <div class="s8-side" id="s8-side2">
+        <span class="l">最後に見るのは、</span>
+        <span class="l">人の目。</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#s8-B", { x: 80, y: 170, scale: 0.8, transformOrigin: "0% 0%" });
+      gsap.set("#s8-shotwrap, .s8-mk, #s8-side1 .l, #s8-side1 .src, #s8-side2 .l, .s8-chk .v", { opacity: 0 });
+
+      // 8a: 端末が閉じた線から、検査表が開く
+      tl.fromTo("#s8-c1", { clipPath: "inset(0 50% 0 50%)" }, { clipPath: "inset(0 0% 0 0%)", duration: 0.45, ease: "power3.out" }, 0.0);
+      tl.fromTo("#s8-c2", { clipPath: "inset(0 50% 0 50%)" }, { clipPath: "inset(0 0% 0 0%)", duration: 0.45, ease: "power3.out" }, 0.08);
+      tl.fromTo("#s8-head .w", { color: "oklch(0.87 0.008 250)" }, { color: "oklch(0.24 0.02 255)", duration: 0.16, stagger: 0.14, ease: "none" }, 0.3);
+      tl.to("#s8-c1 path", { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 0.9);
+      tl.to("#s8-c1 .v", { opacity: 1, duration: 0.12 }, 1.05);
+      tl.to("#s8-c2 path", { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 1.4);
+      tl.to("#s8-c2 .v", { opacity: 1, duration: 0.12 }, 1.55);
+
+      // 8b: それでも — B の画面に印
+      tl.to("#s8-checks", { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power3.in" }, 3.3);
+      tl.set("#s8-shotwrap", { opacity: 1 }, 3.5);
+      tl.fromTo("#s8-B", { y: 260, opacity: 0 }, { y: 170, opacity: 1, duration: 0.6, ease: "expo.out" }, 3.5);
+      tl.set("#s8-side1 .l", { opacity: 1 }, 3.7);
+      tl.fromTo("#s8-side1 .l", { color: "oklch(0.87 0.008 250)" }, { color: "oklch(0.24 0.02 255)", duration: 0.16, stagger: 0.12, ease: "none" }, 3.7);
+      tl.fromTo("#s8-side1 .n", { color: "oklch(0.87 0.008 250)" }, { color: "oklch(0.46 0.17 27)", duration: 0.16, ease: "none" }, 3.94);
+      tl.fromTo(".s8-mk", { opacity: 0, scale: 1.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out", stagger: 0.1 }, 4.1);
+      tl.to("#s8-side1 .src", { opacity: 1, duration: 0.2 }, 4.6);
+
+      // 8c: 最後に見るのは、人の目
+      tl.to("#s8-side1", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 7.4);
+      tl.set("#s8-side2 .l", { opacity: 1 }, 7.6);
+      tl.fromTo("#s8-side2 .l", { color: "oklch(0.87 0.008 250)" }, { color: "oklch(0.24 0.02 255)", duration: 0.16, stagger: 0.14, ease: "none" }, 7.6);
+
+      // 8→9: 退場してから色の洪水へ
+      tl.to("#s8-shotwrap", { x: -300, opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power3.in" }, 9.6);
+      tl.to("#s8-side2", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 9.65);
+
+      window.__timelines["s8"] = tl;
+    })();
+  </script>
+</template>

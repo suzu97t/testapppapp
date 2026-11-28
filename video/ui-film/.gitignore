@@ -1,0 +1,7 @@
+.snap/
+renders/*
+!renders/ui-film.mp4
+node_modules/
+.hyperframes/
+boards/.film.html
+boards/.posed.html

@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--roast); color: var(--cream); }
+    #s9-stage { position: absolute; inset: 0; }
+    #s9-lamp { position: absolute; inset: 0; background: radial-gradient(1100px 820px at 22% 18%, var(--roast-light), transparent 70%); }
+    #s9-floor { position: absolute; left: 0; top: 926px; width: 1920px; height: 3px; background: oklch(0.36 0.04 45); }
+    #s9-clock { position: absolute; left: 132px; top: 120px; font-size: 200px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
+    #s9-read { position: absolute; left: 140px; top: 400px; font-size: 64px; font-weight: 500; line-height: 1.4; white-space: nowrap; }
+    #s9-read .w { display: block; }
+    #s9-tablet { position: absolute; left: 820px; top: 150px; width: 1000px; height: 776px; }
+    .s9-bezel { position: absolute; left: 0; top: 0; width: 1000px; height: 600px; background: oklch(0.16 0.01 255); border-radius: 40px; padding: 26px; box-shadow: 0 30px 60px oklch(0.1 0.02 40 / 0.5); }
+    .s9-screen { position: relative; width: 100%; height: 100%; border-radius: 10px; overflow: hidden; background: var(--paper); }
+    .s9-screen img { position: absolute; left: -250px; top: -118px; width: 2736px; }
+    .s9-arm { position: absolute; left: 480px; top: 600px; width: 40px; height: 150px; background: linear-gradient(90deg, oklch(0.62 0.01 250), oklch(0.78 0.01 250) 45%, oklch(0.55 0.01 250)); }
+    .s9-foot { position: absolute; left: 360px; top: 750px; width: 280px; height: 26px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, oklch(0.78 0.01 250), oklch(0.55 0.01 250)); }
+    #s9-end { position: absolute; left: 140px; top: 300px; font-size: 136px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+    #s9-end .l { display: block; }
+    #s9-end .hi { color: var(--sky); }
+    #s9-src { position: absolute; left: 140px; top: 920px; font-size: 30px; font-weight: 500; color: var(--cream-muted); line-height: 1.4; white-space: nowrap; }
+    #s9-flood { position: absolute; inset: 0; background: var(--paper); }
+  </style>
+  <div id="root" data-composition-id="s9" data-width="1920" data-height="1080">
+    <div id="s9-stage" class="clip" data-start="0" data-duration="14">
+      <div id="s9-lamp"></div>
+      <div id="s9-floor"></div>
+      <div id="s9-clock">06:00</div>
+      <div id="s9-read"><span class="w">同じ 2 m 先でも、</span><span class="w">今度は読める。</span></div>
+      <div id="s9-tablet">
+        <div class="s9-arm"></div>
+        <div class="s9-foot"></div>
+        <div class="s9-bezel"><div class="s9-screen"><img src="assets/shots/B-desktop-light.png" alt="B の画面: 残り 7 バッチ 29.5 kg" /></div></div>
+      </div>
+      <div id="s9-end"><span class="l">差を生むのは、</span><span class="l"><span class="hi">人が書いた 1 行</span>。</span></div>
+      <div id="s9-src">出典：docs/ui-system.md、experiments/ab（同じ依頼文による比較実験）<br />効果音：www.bonson.ca「Whoosh_Swish_03」(CC BY 3.0)、andersmmg「Soft Clicks」(CC BY 4.0) — freesound.org</div>
+      <div id="s9-flood"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#s9-read .w, #s9-end .l, #s9-src", { opacity: 0 });
+
+      // 9a: 色の洪水（帳場 → 作業場）
+      tl.to("#s9-flood", { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 0.0);
+      tl.fromTo("#s9-tablet", { x: 500, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, 0.15);
+      tl.set("#s9-read .w", { opacity: 1 }, 1.6);
+      tl.fromTo("#s9-read .w", { color: "oklch(0.4 0.04 45)" }, { color: "oklch(0.93 0.02 75)", duration: 0.16, stagger: 0.3, ease: "none" }, 1.6);
+
+      // 9b: 結論
+      tl.to("#s9-tablet", { x: 1100, duration: 0.45, ease: "power3.in" }, 5.3);
+      tl.to("#s9-clock, #s9-read", { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power3.in" }, 5.3);
+      tl.set("#s9-end .l", { opacity: 1 }, 5.75);
+      tl.fromTo("#s9-end .l", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out", stagger: 0.35 }, 5.75);
+      tl.to("#s9-src", { opacity: 1, duration: 0.3 }, 6.3);
+
+      window.__timelines["s9"] = tl;
+    })();
+  </script>
+</template>

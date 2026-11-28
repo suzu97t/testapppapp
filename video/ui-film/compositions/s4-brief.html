@@ -1,0 +1,142 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    #s4-stage { position: absolute; inset: 0; }
+    .s4-head {
+      position: absolute;
+      left: 140px;
+      top: 70px;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .s4-head .w { display: inline-block; }
+    .s4-head .hi { color: var(--accent); }
+    #s4-h2 { font-size: 64px; top: 56px; }
+    #s4-h2 .l { display: block; }
+    #s4-page {
+      position: absolute;
+      left: 140px;
+      top: 250px;
+      width: 1640px;
+      height: 700px;
+      background: var(--sheet);
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--ink);
+      padding: 40px 72px;
+    }
+    #s4-page .path {
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+    }
+    #s4-page .h1 {
+      margin-top: 18px;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.4;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--rule);
+    }
+    #s4-page .h2 {
+      margin-top: 34px;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    #s4-quote {
+      margin-top: 14px;
+      font-size: 60px;
+      font-weight: 500;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    #s4-quote b { font-weight: 700; }
+    #s4-quote .band {
+      background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
+      background-repeat: no-repeat;
+      background-position: 0 70%;
+      background-size: 0% 62%;
+      padding: 0 4px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    #s4-page .li {
+      font-size: 34px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    #s4-stamp {
+      position: absolute;
+      left: 1400px;
+      top: 690px;
+      width: 300px;
+      padding: 18px 0 20px;
+      border: 5px solid var(--accent);
+      color: var(--accent);
+      text-align: center;
+      line-height: 1.25;
+      background: var(--sheet);
+    }
+    #s4-stamp .a { font-size: 48px; font-weight: 700; display: block; }
+    #s4-stamp .b { font-size: 34px; font-weight: 700; display: block; margin-top: 6px; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div id="s4-stage" class="clip" data-start="0" data-duration="12">
+      <div id="s4-h1" class="s4-head"><span class="w">なぜ B は、</span><span class="w">知っていたのか。</span></div>
+      <div id="s4-h2" class="s4-head">
+        <span class="l"><span class="w">依頼文は「合計」。</span></span>
+        <span class="l"><span class="w">答えを変えたのは、</span><span class="w hi">人が書いた 1 行。</span></span>
+      </div>
+      <div id="s4-page">
+        <div class="path">design/briefs/roast-plan.md</div>
+        <div class="h1">画面ブリーフ: 今日の焙煎計画</div>
+        <div class="h2">一番大事な 1 つ</div>
+        <div id="s4-quote"><span class="band"><b>残りバッチ数と残り kg</b>。<br />1〜2 m 離れても読めること。</span></div>
+        <div class="h2">情報の優先順位</div>
+        <div class="li">1. 残りバッチ数・残り kg（主役の数字）</div>
+      </div>
+      <div id="s4-stamp"><span class="a">人が書いた</span><span class="b">1 画面 5 分</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#s4-h2 .w, #s4-stamp", { opacity: 0 });
+
+      // 4a: 問い（語ごとに薄灰 → 墨）。文書は右から払い込む（前のシーンの払いを受ける）
+      tl.fromTo("#s4-h1 .w", { color: "oklch(0.87 0.008 250)" }, { color: "oklch(0.24 0.02 255)", duration: 0.16, stagger: 0.12, ease: "none" }, 0.15);
+      tl.fromTo("#s4-page", { x: 700, opacity: 0, filter: "blur(10px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.0);
+
+      // 4b: 蛍光の帯を引く
+      tl.to("#s4-quote .band", { backgroundSize: "100% 62%", duration: 0.7, ease: "power2.inOut" }, 3.3);
+      // 判を押す
+      tl.set("#s4-stamp", { opacity: 1 }, 5.0);
+      tl.fromTo("#s4-stamp", { scale: 1.5, rotation: -4 }, { scale: 1, rotation: -4, duration: 0.2, ease: "power4.out" }, 5.0);
+
+      // 4c: 結論の 2 行に入れ替え
+      tl.to("#s4-h1 .w", { opacity: 0, filter: "blur(8px)", duration: 0.18, stagger: 0.05, ease: "power3.in" }, 7.6);
+      tl.to("#s4-page", { y: 60, duration: 0.6, ease: "power2.inOut" }, 7.6);
+      tl.to("#s4-stamp", { y: 60, duration: 0.6, ease: "power2.inOut" }, 7.6);
+      tl.set("#s4-h2 .w", { opacity: 1 }, 7.85);
+      tl.fromTo("#s4-h2 .w:not(.hi)", { color: "oklch(0.87 0.008 250)" }, { color: "oklch(0.24 0.02 255)", duration: 0.16, stagger: 0.14, ease: "none" }, 7.85);
+      tl.fromTo("#s4-h2 .hi", { color: "oklch(0.87 0.008 250)" }, { color: "oklch(0.42 0.17 258)", duration: 0.16, ease: "none" }, 8.2);
+
+      // 4→5: 横に払う
+      tl.to("#s4-page, #s4-stamp, #s4-h2", { x: -700, opacity: 0, duration: 0.3, ease: "power3.in" }, 11.7);
+
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>
